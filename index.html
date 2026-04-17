@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sickle Cell Detection</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #e0f7fa, #ffffff);
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 50px;
+            padding: 30px;
+            background: white;
+            width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 15px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 10px;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: teal;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .high { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🧬 Sickle Cell Detection</h2>
+
+<input id="normal" placeholder="Enter Normal DNA"><br>
+<input id="patient" placeholder="Enter Patient DNA"><br>
+
+<button onclick="detect()">Detect Mutation</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function get_codons(dna){
+    let codons = [];
+    for(let i=0; i<dna.length-2; i+=3){
+        codons.push(dna.substring(i,i+3));
+    }
+    return codons;
+}
+
+function detect(){
+
+    let normal = document.getElementById("normal").value.toUpperCase();
+    let patient = document.getElementById("patient").value.toUpperCase();
+
+    let normal_c = get_codons(normal);
+    let patient_c = get_codons(patient);
+
+    let output = "";
+    let count = 0;
+
+    for(let i=0; i<normal_c.length; i++){
+
+        if(normal_c[i] === "GAG" && patient_c[i] === "GTG"){
+
+            output += "<p class='high'>⚠ Mutation at position " + (i+1) + "</p>";
+            output += "Normal: " + normal_c[i] + " → Patient: " + patient_c[i] + "<br>";
+            output += "Impact: HIGH<br>";
+            output += "Risk Score: 9/10<br>";
+            output += "Disease: Sickle Cell Anemia<br><br>";
+
+            count++;
+        }
+    }
+
+    if(count > 0){
+        output += "<p class='high'>⚠ Sickle Cell Anemia Detected</p>";
+        output += "Total Mutations: " + count;
+    } else {
+        output = "<p class='success'>✅ No Mutation Found</p>";
+    }
+
+    document.getElementById("result").innerHTML = output;
+}
+
+</script>
+
+</body>
+</html>
